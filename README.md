@@ -1,70 +1,266 @@
-# Getting Started with Create React App
+# My React App 2 - Estetica Beauty
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Projeto React com TypeScript para o site de beleza e bem-estar "Maddie Tavares Beauty Artist".
 
-## Available Scripts
+## 🚀 Tecnologias Utilizadas
 
-In the project directory, you can run:
+- **React 19** com TypeScript
+- **Create React App** (CRA) com suporte a TypeScript
+- **CSS-in-JS** (Inline Styles) para componentes
+- **Carrossel Responsivo** com efeito de deslizamento suave
 
-### `npm start`
+## 📁 Estrutura do Projeto
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+src/
+├── pages/
+│   └── Inicio/                    # Página inicial
+│       ├── components/            # Componentes da página Inicio
+│       │   ├── Carrosel.tsx       # Carrossel com efeito deslizante
+│       │   ├── Navbar.tsx         # Navegação
+│       │   ├── Slogan.tsx         # CTA com forma SVG
+│       │   ├── inicioSobre.tsx    # Seção "Sobre"
+│       │   ├── inicio_NossosServicos.tsx  # Seção "Serviços"
+│       │   ├── testemunho.tsx     # Seção "Depoimentos"
+│       │   └── CarroselCTA.tsx    # CTA para carrossel
+│       └── index.tsx              # Página Inicio (agregador)
+├── App.tsx                        # Componente raiz
+├── index.tsx                      # Ponto de entrada
+├── assets.d.ts                    # Declarações de tipos para assets
+├── assets/                        # Imagens e recursos
+├── App.css                        # Estilos globais
+├── index.css                      # Estilos base
+└── reportWebVitals.ts             # Métricas de performance
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
 
-### `npm test`
+## 🎯 Recursos Principais
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Carrossel Deslizante
+- Efeito smooth usando `transform: translateX()` e `transition: transform 0.5s ease`
+- Navegação com botões (anterior/próximo) e pontos (dots)
+- Auto-play com intervalo de 3 segundos
+- Responsivo em todos os tamanhos de tela
 
-### `npm run build`
+### Componentes TypeScript
+- Todos os componentes convertidos para TypeScript (.tsx)
+- Props tipadas com interfaces TypeScript
+- CSS inline (sem dependência de arquivos CSS externos)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Design Responsivo
+- Mobile-first approach
+- Suporte para desktop, tablet e mobile
+- SVG shape responsivo na seção Slogan
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📦 Instalação e Configuração
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Pré-requisitos
+- Node.js v14+ 
+- npm ou yarn
 
-### `npm run eject`
+### Passos
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/seu-usuario/my-react-app2.git
+   cd my-react-app2
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. **Inicie o servidor de desenvolvimento:**
+   ```bash
+   npm start
+   ```
+   A aplicação abrirá em `http://localhost:3000` (ou na próxima porta disponível).
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. **Build para produção:**
+   ```bash
+   npm run build
+   ```
 
-## Learn More
+## 🔀 Fluxo de Trabalho com Git e Branches
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Este projeto é desenvolvido por **3 programadores**. Para garantir organização e evitar conflitos, siga este fluxo:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Estrutura de Branches
 
-### Code Splitting
+```
+main (ou master)
+├── feature/homepage
+├── feature/servicos
+├── feature/sobre
+├── feature/contacto
+└── bugfix/carrossel-mobile
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Convenção de Nomes
 
-### Analyzing the Bundle Size
+- **feature/nome**: Para novas funcionalidades
+  - Ex: `feature/pagina-servicos`, `feature/modal-agendamento`
+  
+- **bugfix/nome**: Para correção de bugs
+  - Ex: `bugfix/erro-carrossel`, `bugfix/responsive-navbar`
+  
+- **hotfix/nome**: Para correções urgentes em produção
+  - Ex: `hotfix/seguranca-login`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Passo a Passo para Desenvolver
 
-### Making a Progressive Web App
+#### 1. Atualizar o repositório local
+```bash
+git fetch origin
+git checkout main
+git pull origin main
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+#### 2. Criar um novo branch
+```bash
+# Novo branch a partir de 'main'
+git checkout -b feature/sua-funcionalidade
 
-### Advanced Configuration
+# Ou usando switch (Git 2.23+)
+git switch -c feature/sua-funcionalidade
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+#### 3. Fazer commits regularmente
+```bash
+# Revisar as mudanças
+git status
 
-### Deployment
+# Adicionar mudanças
+git add .
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+# Criar commit com mensagem clara
+git commit -m "feat: adicionar componente XYZ"
+# ou
+git commit -m "fix: corrigir erro no carrossel"
+```
 
-### `npm run build` fails to minify
+#### 4. Push para o repositório remoto
+```bash
+git push origin feature/sua-funcionalidade
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+#### 5. Criar Pull Request (PR)
+- Acesse o GitHub
+- Selecione seu branch
+- Clique em "Compare & Pull Request"
+- Descreva as mudanças
+- Aguarde revisão e aprovação de outro desenvolvedor
+
+#### 6. Merge (após aprovação)
+```bash
+# No GitHub: Clique em "Merge Pull Request"
+# Ou localmente:
+git switch main
+git pull origin main
+git merge feature/sua-funcionalidade
+git push origin main
+```
+
+#### 7. Atualizar branch local após merge
+```bash
+git fetch origin
+git branch -d feature/sua-funcionalidade
+```
+
+## 🛡️ Proteção da Branch `main`
+
+**Importante**: A branch `main` deve estar protegida. Recomenda-se:
+
+1. **Require pull request reviews before merging**: No mínimo 1 aprovação
+2. **Require status checks to pass**: Build e testes devem passar
+3. **Dismiss stale pull request approvals when new commits are pushed**: Revisar a cada mudança
+4. **Require branches to be up to date before merging**: Evitar conflitos
+
+### Configurar proteção no GitHub
+
+1. Acesse **Settings** → **Branches**
+2. Clique em "Add rule"
+3. Branch name pattern: `main`
+4. Marque:
+   - ✅ Require a pull request before merging
+   - ✅ Require approvals (mínimo 1)
+   - ✅ Require status checks to pass before merging
+   - ✅ Require branches to be up to date before merging
+
+## 📝 Guia de Commits
+
+Use mensagens de commit claras e concisas:
+
+```
+feat: descreve a nova funcionalidade
+fix: corrige um bug específico
+refactor: reorganiza código sem alterar funcionalidade
+style: mudanças de formatação ou estilo (sem alterar lógica)
+docs: atualiza documentação
+test: adiciona ou modifica testes
+chore: tarefas de manutenção (deps, config, etc)
+```
+
+Exemplo:
+```bash
+git commit -m "feat: adicionar validação de email no formulário de contacto"
+git commit -m "fix: corrigir altura do carrossel em mobile"
+git commit -m "docs: atualizar README com instruções de setup"
+```
+
+## 🚢 Deploy
+
+### Vercel (Recomendado)
+1. Conecte o repositório GitHub ao Vercel
+2. Configure a branch `main` para deploy automático
+3. Cada push para `main` dispara um novo build
+
+### GitHub Pages
+```bash
+npm run build
+npm install -g gh-pages
+gh-pages -d build
+```
+
+### Alternativas
+- Netlify
+- AWS Amplify
+- Firebase Hosting
+
+## 🐛 Troubleshooting
+
+### Porta 3000 já está em uso
+```bash
+# O React sugerirá usar outra porta. Aceite (yes)
+# Ou mate o processo:
+# Windows: lsof -i :3000 (WSL) ou netstat -ano | findstr :3000
+# Mac/Linux: lsof -i :3000 | grep LISTEN | awk '{print $2}' | xargs kill -9
+```
+
+### Erros de TypeScript
+- Verifique se todos os tipos estão declarados
+- Use `npm run build` para validar antes de commit
+
+### Conflitos de Merge
+```bash
+# Abra os arquivos com conflito
+# Resolva manualmente as diferenças
+git add .
+git commit -m "resolve: conflitos de merge em feature/X"
+git push origin feature/sua-funcionalidade
+```
+
+## 📞 Contato e Suporte
+
+- **Líder/Master**: [Nome do Responsável]
+- **Email**: seu-email@example.com
+- **Issues**: Abra uma issue no GitHub para bugs ou sugestões
+
+## 📄 Licença
+
+Este projeto é de uso privado para o time de desenvolvimento.
+
+---
+
+**Última atualização**: 12 de novembro de 2025
